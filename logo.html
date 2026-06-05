@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drastic</title>
+  <link/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0f1e;
+    }
+
+    /* ── Full-canvas background ── */
+    .bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%,   #1a2a6c 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, #0d2137 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%,  #1b0e3d 0%, transparent 55%),
+        #07091a;
+    }
+
+    /* star field */
+    .stars {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0;
+      animation: twinkle var(--d) ease-in-out infinite var(--delay);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50%       { opacity: var(--op); }
+    }
+
+    /* subtle grid lines */
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(100,140,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,140,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* glow rings behind text */
+    .glow-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(180,140,255,0.08);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+      50%       { transform: translate(-50%, -50%) scale(1.04); opacity: 0.5; }
+    }
+
+    /* ── Center logo ── */
+    .logo {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    /* cap icon */
+    .cap-icon {
+      width: 72px;
+      height: 72px;
+      opacity: 0.92;
+      animation: floatY 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(201,168,76,0.55));
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* wordmark */
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      line-height: 1;
+    }
+    .word-student {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(44px, 8vw, 80px);
+      color: #ffffff;
+      letter-spacing: -1px;
+      text-shadow: 0 0 40px rgba(180,140,255,0.3);
+    }
+    .word-ai {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 3vw, 30px);
+      color: #C9A84C;
+      letter-spacing: 0.06em;
+      margin-left: 10px;
+      margin-bottom: 6px;
+      align-self: flex-end;
+      text-shadow: 0 0 20px rgba(201,168,76,0.6);
+    }
+
+    /* thin gold rule */
+    .rule {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+      opacity: 0.7;
+    }
+
+    /* tagline */
+    .tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 1.5vw, 14px);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+
+    /* bottom corner label */
+    .corner {
+      position: absolute;
+      bottom: 28px;
+      right: 32px;
+      z-index: 10;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.18);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background layers -->
+  <div class="bg"></div>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="grid"></div>
+
+  <!-- glow rings -->
+  <div class="glow-ring" style="width:420px;height:420px;"></div>
+  <div class="glow-ring" style="width:620px;height:620px;animation-delay:-2s;opacity:.6;"></div>
+  <div class="glow-ring" style="width:820px;height:820px;animation-delay:-4s;opacity:.3;"></div>
+
+  <!-- center logo -->
+  <div class="logo">
+
+    <!-- graduation cap SVG -->
+      <polygon points="36,10 62,24 36,38 10,24" fill="#C9A84C"/>
+      <polygon points="36,32 62,24 62,30 36,44" fill="#8a6520"/>
+      <polygon points="36,32 10,24 10,30 36,44" fill="#a07a2e" opacity="0.7"/>
+      <line x1="60" y1="24" x2="60" y2="42" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="60" cy="44" r="4" fill="#C9A84C"/>
+      <!-- neural dots -->
+      <circle cx="26" cy="56" r="3" fill="#e8c46a" opacity="0.8"/>
+      <circle cx="36" cy="60" r="3" fill="#C9A84C" opacity="0.9"/>
+      <circle cx="46" cy="56" r="3" fill="#e8c46a" opacity="0.8"/>
+      <line x1="26" y1="56" x2="36" y2="60" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"/>
+      <line x1="36" y1="60" x2="46" y2="56" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"/>
+    </svg>
+
+    <div class="wordmark">
+      <span class="word-student">Drastic</span>
+      <span class="word-ai">AI</span>
+    </div>
+
+    <div class="rule"></div>
+
+  
+
+
+
+</body>
+</html>
